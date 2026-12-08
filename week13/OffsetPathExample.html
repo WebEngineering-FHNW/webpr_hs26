@@ -1,0 +1,57 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+    <title>Offset Path Example</title>
+    <style>
+
+        .container_busy {
+            outline:    2px solid lime;
+            min-height: 5em;
+            margin:     10%;
+        }
+
+        .greenBox {
+            width:            10%;
+            aspect-ratio:     2 / 1;
+            background:       green;
+            border-radius:    20% 40% 40% 20%;
+            box-shadow:       0 0.2em .5em -.2em black;
+        }
+
+        .infinite-path {
+            animation:        move 5s infinite linear;
+            offset-distance:  0;
+            offset-path:      shape(
+                                      from        0%  50%,
+                                      curve  to  25%   0%  with    0%    0%,
+                                      smooth to  75% 100%,
+                                      curve  to 100%  50%  with  100%  100%,
+                                      curve  to  75%   0%  with  100%    0%,
+                                      smooth to  25% 100%,
+                                      curve  to   0%  50% with    0%  100%
+                              );
+        }
+
+        @keyframes move {
+          0% {
+            offset-distance:    0;
+          }
+          100% {
+            offset-distance:    100%;
+          }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<main class="container_busy">
+    <div class="greenBox infinite-path"></div>
+</main>
+
+
+</body>
+
+</html>
