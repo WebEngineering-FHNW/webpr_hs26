@@ -5,34 +5,34 @@
 </head>
 <body>
 <script>
+    const Iter = (startValue, whileFn, incrementFn) => {
+        const next = () => {
+            const proceed = whileFn(startValue);
+            let   value = undefined;
+            if (proceed) {
+                value = startValue;
+                startValue = incrementFn(startValue);
+            }
+            return { value: value, done: !proceed };
 
-    // const Iter = (startValue, whileFn, incrementFn) => {
-    //     const next = () => {
-    //         const proceed = whileFn(startValue);
-    //         let   value = undefined;
-    //         if (proceed) {
-    //             value = startValue;
-    //             startValue = incrementFn(startValue);
-    //         }
-    //         return { value: value, done: !proceed };
-    //
-    //     };
-    //     return {
-    //         [Symbol.iterator]: () => ({ next })
-    //     };
-    // };
-    // const [...xxx] = Iter(100, x=>x<105, x=>x+2);
-    // console.log(xxx);
-    //
-    // const numbers = Iterator.from(Iter(0, _x=>true, x=>x+1));
-    // const a = numbers
-    //     .map(n=>n*2)
-    //     .drop(10)
-    //     .take(2)
-    //     .reduce( (acc,cur)=>acc+cur, 0)
-    // ;
-    // console.log(a);
-    //
+        };
+        return {
+            [Symbol.iterator]: () => ({ next })
+        };
+    };
+
+    const iterator = Iterator.from(Iter("", x => x.length < 10, x => x+"-"));
+    console.log(...iterator.map(s=>s.length));
+
+    const numbers = Iterator.from(Iter(0, _x=>true, x=>x+1));
+    const a = numbers
+        .map(n=>n*3)
+        .drop(100)
+        .take(10)
+        .reduce( (acc,cur)=>acc+cur, 0)
+    ;
+    console.log(a);
+
     // const [n1,n2,n3] = Iter(0, _x=>true, x=>x+1);
     // console.log(n1,n2,n3);
     //
